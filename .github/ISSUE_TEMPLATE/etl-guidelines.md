@@ -7,4 +7,10 @@ assignees: ''
 
 ---
 
+**CLIF version**
 
+**Which table?**
+
+**what's the issue with the ETL guidelines?**
+
+**proposed solution**
