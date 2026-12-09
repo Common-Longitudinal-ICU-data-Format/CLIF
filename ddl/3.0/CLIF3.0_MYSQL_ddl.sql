@@ -579,7 +579,7 @@ CREATE TABLE chest_xray (
   study_location_name VARCHAR COMMENT '{"description": "Source value for where the study was performed, exactly as recorded at the site (e.g., PORTABLE XR MICU). Mapped to study_location_category.", "permissible": "No restriction"}',
   study_location_category VARCHAR COMMENT '{"description": "Where the study was performed. Maps study_location_name to a standardized list. Category values are not defined yet.", "permissible": "WIP"}',
   requesting_type VARCHAR COMMENT '{"description": "Source value for the type of unit or service that requested the study, exactly as recorded at the site (e.g., EU, OR, ICU). Study-level, repeated on every image row. Not standardized for now.", "permissible": "No restriction"}',
-  manufacturer VARCHAR COMMENT '{"description": "Manufacturer of the equipment that acquired the image, from the DICOM Manufacturer tag (0008,0070).", "permissible": "No restriction"}',
+  manufacturer_name VARCHAR COMMENT '{"description": "Manufacturer of the equipment that acquired the image, from the DICOM Manufacturer tag (0008,0070).", "permissible": "No restriction"}',
   model_name VARCHAR COMMENT '{"description": "Manufacturer model name of the equipment that acquired the image, from the DICOM Manufacturer Model Name tag (0008,1090).", "permissible": "No restriction"}',
   report_text VARCHAR COMMENT '{"description": "Final radiology report narrative text. Study-level, repeated on every image row.", "permissible": "No restriction"}',
   FOREIGN KEY (patient_id) REFERENCES patient(patient_id)
