@@ -16,9 +16,8 @@ bicarbonate,mmol/l,"HCO3, HCO3-, BICARB, POC HCO3-, ABG HCO3, VBG HCO3",blood_ga
 - HCO3- is the only blood gas representation of bicarbonate, except bicarbonate from BMP (sometimes represented out as CO2)
 - pCO2 not to be mapped to bicarbonate, mapped to either pCO2_venous or pCO2_arterial
 - Do not map TCO2 (total CO2)"
-bilirubin,mg/dl,"PERITONEAL BILIRUBIN, PLEURAL BILIRUBIN",peritoneal_fluid_panel/pleural_fluid_panel,peritoneal/pleural,
+bilirubin,mg/dl,"TBILI, TOTAL BILI, BILIRUBIN TOTAL, PERITONEAL BILIRUBIN, PLEURAL BILIRUBIN",lft/peritoneal_fluid_panel/pleural_fluid_panel,plasma_blood/peritoneal/pleural,
 bilirubin_conjugated,mg/dl,"DBILI, DIRECT BILI, CONJUGATED BILI",lft,plasma_blood,
-bilirubin_total,mg/dl,"TBILI, TOTAL BILI, BILIRUBIN TOTAL",lft,plasma_blood,
 bilirubin_unconjugated,mg/dl,"INDIRECT BILI, UNCONJUGATED BILI, IBILI",lft,plasma_blood,
 bnp,pg/ml,"BNP, B-TYPE NATRIURETIC PEPTIDE",cardiac,plasma_blood,
 bun,mg/dl,"BUN, UREA NITROGEN, BLOOD UREA",bmp,plasma_blood,
