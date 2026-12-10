@@ -16,9 +16,8 @@ bicarbonate,mmol/l,"HCO3, HCO3-, BICARB, POC HCO3-, ABG HCO3, VBG HCO3",blood_ga
 - HCO3- is the only blood gas representation of bicarbonate, except bicarbonate from BMP (sometimes represented out as CO2)
 - pCO2 not to be mapped to bicarbonate, mapped to either pCO2_venous or pCO2_arterial
 - Do not map TCO2 (total CO2)"
-bilirubin,mg/dl,"PERITONEAL BILIRUBIN, PLEURAL BILIRUBIN",peritoneal_fluid_panel/pleural_fluid_panel,peritoneal/pleural,
+bilirubin,mg/dl,"TBILI, TOTAL BILI, BILIRUBIN TOTAL, PERITONEAL BILIRUBIN, PLEURAL BILIRUBIN",lft/peritoneal_fluid_panel/pleural_fluid_panel,plasma_blood/peritoneal/pleural,
 bilirubin_conjugated,mg/dl,"DBILI, DIRECT BILI, CONJUGATED BILI",lft,plasma_blood,
-bilirubin_total,mg/dl,"TBILI, TOTAL BILI, BILIRUBIN TOTAL",lft,plasma_blood,
 bilirubin_unconjugated,mg/dl,"INDIRECT BILI, UNCONJUGATED BILI, IBILI",lft,plasma_blood,
 bnp,pg/ml,"BNP, B-TYPE NATRIURETIC PEPTIDE",cardiac,plasma_blood,
 bun,mg/dl,"BUN, UREA NITROGEN, BLOOD UREA",bmp,plasma_blood,
@@ -43,8 +42,7 @@ fibrinogen,mg/dl,"FIBRINOGEN, FIB, FIBRINOGEN LEVEL",coags,plasma_blood,
 free_t3,pg/ml,"FREE T3, FT3, FREE TRIIODOTHYRONINE",tft,plasma_blood,
 free_t4,ng/dl,"FREE T4, FT4, FREE THYROXINE",tft,plasma_blood,
 glucose,mg/dl,"GLUCOSE, SERUM GLUCOSE, BLOOD GLUCOSE, GLU, POC GLUCOSE, FINGERSTICK GLUCOSE, ACCUCHECK, BEDSIDE GLUCOSE, PERITONEAL FLUID GLUCOSE, ASCITES GLUCOSE, PLEURAL FLUID GLUCOSE",bmp/fingerstick/peritoneal_fluid_panel/pleural_fluid_panel/poc,peritoneal/pleural/plasma_blood,"serum/plasma, point-of-care, and body fluid glucose; use lab_specimen_category and lab_order_category to distinguish"
-hematocrit,%,"HCT, HEMATOCRIT, HEMATOCRIT VALUE, POC HEMATOCRIT, ISTAT HCT, POC HCT",cbc/poc,plasma_blood,point-of-care result
-hematocrit,%,"PERITONEAL HCT %, PERITONEAL HEMATOCRIT, PLEURAL HCT %, PLEURAL HEMATOCRIT",peritoneal_fluid_panel/pleural_fluid_panel,peritoneal/pleural,
+hematocrit,%,"HCT, HEMATOCRIT, HEMATOCRIT VALUE, POC HEMATOCRIT, ISTAT HCT, POC HCT, PERITONEAL HCT %, PERITONEAL HEMATOCRIT, PLEURAL HCT %, PLEURAL HEMATOCRIT",cbc/poc/peritoneal_fluid_panel/pleural_fluid_panel,plasma_blood/peritoneal/pleural,point-of-care result
 hemoglobin,g/dl,"HGB, HB, HEMOGLOBIN",cbc,plasma_blood,do not map co-oximetry 'hemoglobin/saturation' results here
 igfbp7,ng/ml,"URINE IGFBP7, INSULIN-LIKE GROWTH FACTOR BINDING PROTEIN-7",aki_biomarkers,urine,used in product with TIMP-2
 inr,(no units),"INR, INTERNATIONAL NORMALIZED RATIO",coags,plasma_blood,
@@ -99,8 +97,7 @@ protein,mg/dl,"URINE PROTEIN, UPROT",urine_chemistry,urine,
 protein_to_creatinine_ratio,mg/g,"UPCR, URINE PROTEIN/CREATININE RATIO",urine_chemistry,urine,
 pt,sec,"PT, PROTIME, PROTHROMBIN TIME",coags,plasma_blood,
 ptt,sec,"PTT, APTT, ACTIVATED PTT",coags,plasma_blood,
-rbc,cells/ul,"PERITONEAL FLUID RBC, ASCITES RBC, PLEURAL FLUID RBC, PLEURAL RBC",peritoneal_fluid_panel/pleural_fluid_panel,peritoneal/pleural,may also be reported as cells/mm³
-rbc,cells/ul,"BAL RBC, BAL RED BLOOD CELL COUNT",bal_panel,bal,may also be reported as cells/mm³
+rbc,cells/ul,"PERITONEAL FLUID RBC, ASCITES RBC, PLEURAL FLUID RBC, PLEURAL RBC, BAL RBC, BAL RED BLOOD CELL COUNT",peritoneal_fluid_panel/pleural_fluid_panel/bal_panel,peritoneal/pleural/bal,may also be reported as cells/mm³
 so2_arterial,%,"SAO2, ARTERIAL SAT, ABG O2 SAT",blood_gas,plasma_blood,
 so2_central_venous,%,"SCVO2, CENTRAL VENOUS SAT",blood_gas,plasma_blood,
 so2_mixed_venous,%,"SVO2, MIXED VENOUS SAT, SVMVO2",mixed_venous_blood_gas,plasma_blood,
@@ -114,5 +111,4 @@ troponin_i,ng/l,"TROP I, TROPONIN I, TNI",cardiac,plasma_blood,
 troponin_t,ng/l,"TROP T, TROPONIN T, TNT",cardiac,plasma_blood,
 tsh,miu/l,"TSH, THYROID STIMULATING HORMONE, THYROTROPIN",tft,plasma_blood,
 wbc,10^3/ul,"WBC, WHITE BLOOD CELL, LEUKOCYTES",cbc,plasma_blood,
-wbc,cells/ul,"PERITONEAL FLUID WBC, ASCITES WBC, PLEURAL FLUID WBC, PLEURAL WBC",peritoneal_fluid_panel/pleural_fluid_panel,peritoneal/pleural,may also be reported as cells/mm³
-wbc,cells/ul,"BAL WBC, BAL WHITE BLOOD CELL COUNT",bal_panel,bal,may also be reported as cells/mm³
+wbc,cells/ul,"PERITONEAL FLUID WBC, ASCITES WBC, PLEURAL FLUID WBC, PLEURAL WBC, BAL WBC, BAL WHITE BLOOD CELL COUNT",peritoneal_fluid_panel/pleural_fluid_panel/bal_panel,peritoneal/pleural/bal,may also be reported as cells/mm³
