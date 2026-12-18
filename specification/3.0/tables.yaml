@@ -1,0 +1,80 @@
+# CLIF 3.0 table registry used by specification/build_spec_pdf.py.
+#
+# Maturity tiers and points of contact (POC) follow the CLIF 3.0 data
+# dictionary at https://clif-icu.com/data-dictionary/data-dictionary-3.0.0.
+# Column definitions are NOT kept here: they are read from
+# ddl/3.0/CLIF3.0_MYSQL_ddl.sql, and permissible values from mCIDE/.
+
+version: "3.0"
+release_date: "2026-12-07"
+ddl: ddl/3.0/CLIF3.0_MYSQL_ddl.sql
+data_dictionary_url: https://clif-icu.com/data-dictionary/data-dictionary-3.0.0
+
+tiers:
+  beta:
+    label: Beta
+    definition: >-
+      Table purpose, structure, and field names complete and used in at least
+      one federated CLIF project. CDE for category variables defined. Actively
+      testing the table's practical use in projects. Locked once the version
+      is released.
+    tables:
+      adt: Nicholas Ingraham, MD
+      code_status: Nathan Mesfin, MD
+      hospital_diagnosis: J.C. Rojas, MD
+      hospitalization: Nicholas Ingraham, MD
+      labs: Catherine Gao, MD & William Parker, MD, PhD
+      medication_admin_continuous: Chad Hochberg, MD
+      medication_admin_intermittent: Anna Barker, MD, PhD
+      microbiology_culture: Kevin Buell, MBBS & Aartik Sarma, MD
+      microbiology_susceptibility: Kevin Buell, MBBS & Aartik Sarma, MD
+      patient: Pat Lyons, MD
+      patient_assessments: Snigdha Jain, MD
+      patient_procedures: J.C. Rojas, MD
+      position: Chad Hochberg, MD
+      respiratory_support: Nicholas Ingraham, MD
+      vitals: Catherine Gao, MD
+
+  alpha:
+    label: Alpha
+    definition: >-
+      Constructed at least partially at one site, but not yet used in a
+      federated project. The table structure and mCIDE elements are taking
+      shape based on real implementation experience, though the table has not
+      yet been tested across sites. Changes remain likely as the design is
+      validated against additional sites. Never locked, can keep changing.
+    tables:
+      airway: Pat Lyons, MD
+      chest_xray: Sarah Jabbour, PhD
+      clinical_notes_facts: J.C. Rojas, MD
+      clinical_trial: ""
+      consult_orders: William Parker, MD, PhD & Bhakti Patel, MD
+      input: Shan Guleria, MD
+      invasive_hemodynamics: William Parker, MD, PhD
+      mcs: Shan Guleria, MD
+      medication_orders: Anna Barker, MD, PhD
+      microbiology_nonculture: Kevin Buell, MBBS & Aartik Sarma, MD
+      misc_icu_orders: William Parker, MD, PhD & Bhakti Patel, MD
+      model_registry: J.C. Rojas, MD
+      output: Shan Guleria, MD
+      patient_diagnosis: J.C. Rojas, MD
+      renal_replacement_therapy: Jay Koyner, MD & Shan Guleria, MD
+      scores: J.C. Rojas, MD
+
+  concept:
+    label: Concept
+    definition: >-
+      A planned future CLIF table that has yet to be used in a federated
+      project. The table structure and CDE elements are in draft form.
+      Permissible values of category variables may still need to be defined.
+      Seeking conceptual feedback. Significant changes to all aspects of the
+      table are possible. Never locked, can keep changing.
+    tables:
+      drain: Pat Lyons, MD
+      ed_encounter: David Beiser, MD
+      line: Pat Lyons, MD
+      patient_attributes: Pat Lyons, MD
+      place_based_index: Alexander Ortiz, MD
+      provider_type: ""
+      transfusion: André Amaral, MD
+      treatment_team: Nicholas Ingraham, MD
