@@ -4,6 +4,12 @@
 # dictionary at https://clif-icu.com/data-dictionary/data-dictionary-3.0.0.
 # Column definitions are NOT kept here: they are read from
 # ddl/3.0/CLIF3.0_MYSQL_ddl.sql, and permissible values from mCIDE/.
+#
+# Optional per-tier keys:
+#   title, subtitle   cover page title lines
+#   running_title     page header text
+#   notice            markdown call-out shown on the cover and in the overview
+#   pdf: false        do not build a PDF for this tier (no_pdf_reason explains why)
 
 version: "3.0"
 release_date: "2026-12-07"
@@ -37,6 +43,23 @@ tiers:
 
   alpha:
     label: Alpha
+    title: CLIF 3.0 Alpha Tables
+    subtitle: Provisional tables outside the versioned data model
+    running_title: "CLIF 3.0 Alpha Tables (provisional, not part of the versioned data model)"
+    notice: |
+      **These tables are not part of the official, versioned CLIF 3.0 data model.**
+      Each alpha table has been built at one or more consortium sites but has not yet
+      been used in a federated project or tested across sites.
+
+      - Alpha tables are **unstable** and never locked. Columns, definitions and
+        mCIDE values can change at any time without a new CLIF version, and they are
+        not covered by the 3.0 stability guarantee.
+      - Expect sites to differ in whether, and how completely, they populate these tables.
+      - An alpha table enters the versioned data model when it is promoted to beta,
+        which releases a new minor version of CLIF.
+
+      For the versioned, locked tables, see the CLIF 3.0 beta tables specification
+      (`CLIF_3.0_beta_tables.pdf`).
     definition: >-
       Constructed at least partially at one site, but not yet used in a
       federated project. The table structure and mCIDE elements are taking
@@ -63,6 +86,10 @@ tiers:
 
   concept:
     label: Concept
+    pdf: false
+    no_pdf_reason: >-
+      concept tables are early drafts that are usually far from implemented, so
+      they are documented only in the online data dictionary.
     definition: >-
       A planned future CLIF table that has yet to be used in a federated
       project. The table structure and CDE elements are in draft form.

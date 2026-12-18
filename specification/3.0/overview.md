@@ -2,7 +2,7 @@
 
 The Common Longitudinal ICU data Format (CLIF) is a common data model for observational research on critically ill patients across multiple health systems. CLIF is an encounter-centric relational format with a limited, clinically determined vocabulary, the minimum Common ICU Data Elements (mCIDE), for vitals, labs, medications, patient locations, respiratory support and other care processes. It prioritizes completeness of routine clinical data, temporal granularity, and consistently measured clinical outcomes.
 
-This document describes the tables of the CLIF 3.0 data model at one maturity level. For each table it gives the table's purpose, every column with its data type, definition and permissible values, usage notes, an example, and the mCIDE vocabularies its standardized columns draw from.
+This document describes the CLIF 3.0 tables at one maturity level. For each table it gives the table's purpose, every column with its data type, definition and permissible values, usage notes, an example, and the mCIDE vocabularies its standardized columns draw from.
 
 ## Maturity and versioning
 

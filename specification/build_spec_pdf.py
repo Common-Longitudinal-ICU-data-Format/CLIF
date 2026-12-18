@@ -93,6 +93,9 @@ H2 = ParagraphStyle("h2", parent=BODY, fontName="Helvetica-Bold", fontSize=12.5,
                     leading=16, textColor=INK, spaceBefore=12, spaceAfter=5, keepWithNext=1)
 H3 = ParagraphStyle("h3", parent=BODY, fontName="Helvetica-Bold", fontSize=10.5,
                     leading=14, textColor=INK, spaceBefore=8, spaceAfter=3, keepWithNext=1)
+CODE = ParagraphStyle("code", parent=BODY, fontName="Courier", fontSize=8.5, leading=11,
+                      backColor=colors.HexColor(CODE_BG), borderPadding=(4, 6, 4, 6),
+                      leftIndent=6, rightIndent=6, spaceBefore=4, spaceAfter=8)
 META = ParagraphStyle("meta", parent=BODY, fontSize=9, textColor=MUTED, spaceAfter=8)
 TOC_L0 = ParagraphStyle("toc0", parent=BODY, fontName="Helvetica-Bold", fontSize=10,
                         leftIndent=0, firstLineIndent=0, spaceBefore=4, spaceAfter=0)
@@ -197,6 +200,7 @@ def inline(md: str) -> str:
         return f"\x01{len(codes) - 1}\x01"
 
     s = re.sub(r"`([^`]*)`", stash, md)
+    s = re.sub(r"\\([#\[\]().+!_-])", r"\1", s)   # drop markdown backslash-escapes
     s = html.escape(s, quote=False)
     s = re.sub(r"\[([^\]]+)\]\(([^)]+)\)",
                lambda m: f'<a href="{_anchor(m.group(2))}" color="#7A1F2B"><u>{m.group(1)}</u></a>', s)
@@ -325,6 +329,17 @@ def md_to_flowables(md: str, examples: bool = False) -> list:
         if not stripped:
             flush_para()
             i += 1
+            continue
+        if line.startswith("    ") and not para:
+            # indented code block
+            flush_para()
+            block = []
+            while i < len(lines) and (lines[i].startswith("    ") or not lines[i].strip()):
+                block.append(lines[i][4:])
+                i += 1
+            while block and not block[-1].strip():
+                block.pop()
+            flow.append(Paragraph("<br/>".join(html.escape(b, quote=False) for b in block), CODE))
             continue
         if stripped.startswith("### "):
             flush_para()
@@ -567,6 +582,23 @@ class SpecDoc(BaseDocTemplate):
                 self.current_table = tname
 
 
+def notice_box(md: str, tier: str) -> Table:
+    """A bordered call-out holding a short markdown notice."""
+    color = TIER_COLORS.get(tier, BRAND)
+    inner = md_to_flowables(md)
+    t = Table([[inner]], colWidths=[CONTENT_W], hAlign="LEFT")
+    t.setStyle(TableStyle([
+        ("BOX", (0, 0), (-1, -1), 0.8, color),
+        ("LINEBEFORE", (0, 0), (0, -1), 4, color),
+        ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#F7F9FC")),
+        ("LEFTPADDING", (0, 0), (-1, -1), 12),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 10),
+        ("TOPPADDING", (0, 0), (-1, -1), 8),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
+    ]))
+    return t
+
+
 def heading(text: str, style, level: int | None, anchor: str, table_name: str | None = None):
     p = Paragraph(f'<a name="{anchor}"/>{text}', style)
     if level is not None:
@@ -611,7 +643,14 @@ def build(version: str, tier: str, out: Path | None, check_only: bool) -> int:
     version_dir = REPO / "specification" / version
     registry = yaml.safe_load((version_dir / "tables.yaml").read_text(encoding="utf-8"))
     ddl = parse_ddl(REPO / registry["ddl"])
+    if tier not in registry["tiers"]:
+        print(f"Unknown tier {tier!r}; choose from {', '.join(registry['tiers'])}.", file=sys.stderr)
+        return 2
     tier_info = registry["tiers"][tier]
+    if not tier_info.get("pdf", True):
+        print(f"No specification PDF is built for {tier} tables: {tier_info.get('no_pdf_reason', '').strip()}",
+              file=sys.stderr)
+        return 2
 
     problems = validate(version_dir, registry, tier, ddl)
     for p in problems:
@@ -621,7 +660,10 @@ def build(version: str, tier: str, out: Path | None, check_only: bool) -> int:
         return 1 if problems else 0
 
     out = out or version_dir / f"CLIF_{version}_{tier}_tables.pdf"
-    title = f"CLIF {version} Specification: {tier_info['label']} Tables"
+    title = tier_info.get("running_title", f"CLIF {version} Specification: {tier_info['label']} Tables")
+    cover_title = tier_info.get("title", f"CLIF {version} Data Model Specification")
+    cover_subtitle = tier_info.get("subtitle", f"{tier_info['label']} Tables")
+    notice = (tier_info.get("notice") or "").strip()
     today = dt.date.today().isoformat()
     doc = SpecDoc(str(out), title, f"CLIF {version}  |  generated {today} from the CLIF repository")
 
@@ -630,14 +672,18 @@ def build(version: str, tier: str, out: Path | None, check_only: bool) -> int:
     story += [
         Spacer(1, 1.6 * inch),
         Paragraph("Common Longitudinal ICU data Format", ParagraphStyle("k", parent=BODY, fontSize=12, textColor=MUTED)),
-        Paragraph(f"CLIF {version} Data Model Specification", ParagraphStyle("t", parent=H1, fontSize=30, leading=36)),
-        Paragraph(f"{tier_info['label']} Tables", ParagraphStyle("t2", parent=H1, fontSize=22, leading=28, textColor=INK)),
+        Paragraph(cover_title, ParagraphStyle("t", parent=H1, fontSize=30, leading=36)),
+        Paragraph(cover_subtitle, ParagraphStyle("t2", parent=H1, fontSize=22, leading=28, textColor=INK)),
         Spacer(1, 0.3 * inch),
-        Paragraph(f"Version {version}, released {registry['release_date']}", META),
+        Paragraph(f"CLIF version {version}, released {registry['release_date']}", META),
         Paragraph(f"{len(tier_info['tables'])} tables at {tier_info['label'].lower()} maturity", META),
         Spacer(1, 0.25 * inch),
+    ]
+    if notice:
+        story += [notice_box(notice, tier), Spacer(1, 0.2 * inch)]
+    story += [
         Paragraph(f"<b>{tier_info['label']} maturity.</b> {tier_info['definition']}", BODY),
-        Spacer(1, 2.2 * inch),
+        Spacer(1, (1.2 if notice else 2.2) * inch),
         Paragraph(
             f"Generated {today} from the CLIF repository. Column definitions come from "
             f"<font face='Courier'>{registry['ddl']}</font>; permissible values from the mCIDE CSVs in "
@@ -656,6 +702,9 @@ def build(version: str, tier: str, out: Path | None, check_only: bool) -> int:
 
     # ---- Overview
     story.append(heading("Overview", H1, 0, "overview", table_name=""))
+    if notice:
+        story.append(heading(f"Status of {tier_info['label'].lower()} tables", H2, 1, "ov-status"))
+        story.append(notice_box(notice, tier))
     overview = (version_dir / "overview.md").read_text(encoding="utf-8")
     for sec_title, body in re.findall(r"^## (.+?)\n(.*?)(?=^## |\Z)", overview, re.S | re.M):
         story.append(heading(inline(sec_title), H2, 1, "ov-" + re.sub(r"\W+", "-", sec_title.lower())))
@@ -669,16 +718,21 @@ def build(version: str, tier: str, out: Path | None, check_only: bool) -> int:
         meta, sections = read_table_content(version_dir / "tables" / f"{tname}.md")
         desc = sections.get("Description", "").split("\n\n")[0]
         first = re.split(r"(?<!e\.g\.)(?<!i\.e\.)(?<=[.!?])\s+(?=[A-Z])", desc)[0] if desc else ""
-        rows.append([f"[**{tname}**](#t-{tname})", first, id_links(tname, ddl[tname], ddl) or "(root)", poc])
+        joins = id_links(tname, ddl[tname], ddl) or ("(top level)" if tname == "patient" else "none")
+        rows.append([f"[**{tname}**](#t-{tname})", first, joins, poc or "TBD"])
     story.append(grid_table(["Table", "Purpose", "Joins via", "POC"], rows,
                             [1.65 * inch, 2.85 * inch, 1.35 * inch, CONTENT_W - 5.85 * inch]))
-    other = [f"**{t['label']}**: " + ", ".join(f"`{n}`" for n in t["tables"])
-             for k, t in registry["tiers"].items() if k != tier]
-    if other:
-        story.append(Spacer(1, 8))
-        story.append(Paragraph(
-            f"Other CLIF {version} tables are documented separately: " + "; ".join(inline(o) for o in other) + ".",
-            SMALL))
+    for k, t in registry["tiers"].items():
+        if k == tier:
+            continue
+        names = ", ".join(f"`{n}`" for n in t["tables"])
+        if t.get("pdf", True):
+            where = f"are documented in `CLIF_{version}_{k}_tables.pdf`"
+        else:
+            where = ("have no specification PDF because they are early drafts; see the online data dictionary"
+                     if k == "concept" else "have no specification PDF")
+        story.append(Spacer(1, 6))
+        story.append(Paragraph(inline(f"**{t['label']} tables** ({names}) {where}."), SMALL))
 
     # ---- Per-table sections
     for tname, poc in tier_info["tables"].items():

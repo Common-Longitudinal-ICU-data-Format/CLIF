@@ -12,5 +12,6 @@ If any CSV under `mCIDE/` changes (added, removed, or edited categories, example
 
 If the DDL, an mCIDE CSV, or anything under `specification/` changes, rebuild the affected PDFs in the same change:
 
-1. Run `python specification/build_spec_pdf.py --version 3.0 --tier beta --check` and fix any reported problem (e.g. an example value no longer in the mCIDE).
-2. Run `python specification/build_spec_pdf.py --version 3.0 --tier beta` and commit the rebuilt PDF with the change.
+1. For each tier (`beta` and `alpha`), run `python specification/build_spec_pdf.py --version 3.0 --tier <tier> --check` and fix any reported problem (e.g. an example value no longer in the mCIDE).
+2. Run `python specification/build_spec_pdf.py --version 3.0 --tier <tier>` for both tiers and commit the rebuilt PDFs with the change.
+3. Concept tables intentionally have no PDF.
