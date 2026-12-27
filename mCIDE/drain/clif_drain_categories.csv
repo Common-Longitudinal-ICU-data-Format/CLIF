@@ -7,5 +7,6 @@ foley,Indwelling urinary (Foley) catheter,"FOLEY, FOLEY CATHETER, INDWELLING URI
 jp_drain,Jackson-Pratt closed-suction surgical drain,"JP DRAIN, JACKSON-PRATT, JP"
 ng_tube,Nasogastric tube,"NG, NG TUBE, NASOGASTRIC TUBE"
 og_tube,Orogastric tube,"OG, OG TUBE, OROGASTRIC TUBE"
+other,Drain type not covered by another drain category,OTHER DRAIN
 peg_tube,Percutaneous endoscopic gastrostomy tube,"PEG, PEG TUBE, GASTROSTOMY TUBE"
 pigtail,Small-bore pigtail catheter (e.g. pleural pigtail),"PIGTAIL, PIGTAIL CATHETER, PLEURAL PIGTAIL"
